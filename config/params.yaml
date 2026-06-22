@@ -1,0 +1,19 @@
+symbol: EURUSD
+timeframe: H4
+vwap: {mode: rolling, window: 100, n_std: [1, 2, 3]}
+atr: {period: 14, trail_k: 3.0}
+adx: {period: 14, trend: 25, range: 20}
+barriers: {pt: 2.0, sl: 1.5, max_h: 12}
+risk: {pct: 0.0075, p_floor: 0.55, size_cap: 1.0}
+session_gmt: [12, 21]
+confluence:
+  s1_threshold: 0.65
+  s2_threshold: 0.70
+  s3_threshold: 0.60
+  weights:
+    s1: {premium: 2, slope: 1, ha_flip: 2, ha_strong: 2, poc: 1, cvd: 1}
+    s2: {regime: 1, extreme: 2, deeper: 1, reject: 2, ha_flip: 2}
+    s3: {avwap_active: 1, pullback: 2, vol_contract: 1, ha_strong: 2}
+backtest: {slippage_pts: 1.5, commission: 7.0}
+walkforward: {train_mo: 24, test_mo: 6, step_mo: 6}
+point_value: 100000
